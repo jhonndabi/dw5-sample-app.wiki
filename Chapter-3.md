@@ -52,3 +52,57 @@ Yes, the deployment succeeded. The following content showed up on the screen.
 
 `hello, world!`
 
+### Section 3.2.1
+
+##### 1) Generate a controller called Foo with actions bar and baz.
+
+`rails generate controller Foo bar baz`
+
+```
+Running via Spring preloader in process 18912
+      create  app/controllers/foo_controller.rb
+       route  get 'foo/baz'
+       route  get 'foo/bar'
+      invoke  erb
+      create    app/views/foo
+      create    app/views/foo/bar.html.erb
+      create    app/views/foo/baz.html.erb
+      invoke  test_unit
+      create    test/controllers/foo_controller_test.rb
+      invoke  helper
+      create    app/helpers/foo_helper.rb
+      invoke    test_unit
+      invoke  assets
+      invoke    coffee
+      create      app/assets/javascripts/foo.coffee
+      invoke    scss
+      create      app/assets/stylesheets/foo.scss
+```
+
+##### 2) By applying the techniques described in Box 3.1, destroy the Foo controller and its associated actions.
+
+`rails destroy controller Foo bar baz`
+
+```
+Running via Spring preloader in process 19008
+      remove  app/controllers/foo_controller.rb
+       route  get 'foo/baz'
+       route  get 'foo/bar'
+      invoke  erb
+      remove    app/views/foo
+      remove    app/views/foo/bar.html.erb
+      remove    app/views/foo/baz.html.erb
+      invoke  test_unit
+      remove    test/controllers/foo_controller_test.rb
+      invoke  helper
+      remove    app/helpers/foo_helper.rb
+      invoke    test_unit
+      invoke  assets
+      invoke    coffee
+      remove      app/assets/javascripts/foo.coffee
+      invoke    scss
+      remove      app/assets/stylesheets/foo.scss
+```
+
+
+
