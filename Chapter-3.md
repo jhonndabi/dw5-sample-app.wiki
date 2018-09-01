@@ -235,7 +235,3 @@ Finished in 0.111859s, 26.8196 runs/s, 53.6391 assertions/s.
 ```
 5 runs, 9 assertions, 0 failures, 0 errors, 0 skips
 ```
-
-### Section 3.4.5
-
-##### 1)
