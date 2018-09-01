@@ -95,4 +95,39 @@ It's a palindrome!
  => true 
 ```
 
+### Section 4.3.1
+
+##### 1) Assign a to be to the result of splitting the string “A man, a plan, a canal, Panama” on comma-space.
+```
+2.5.1 :001 > a = "A man, a plan, a canal, Panama".split(", ")
+ => ["A man", "a plan", "a canal", "Panama"] 
+```
+##### 2) Assign s to the string resulting from joining a on nothing.
+```
+2.5.1 :002 > s = a.join
+ => "A mana plana canalPanama"
+```
+##### 3) Split s on whitespace and rejoin on nothing. Use the palindrome test from Listing 4.10 to confirm that the resulting string s is not a palindrome by the current definition. Using the downcase method, show that s.downcase is a palindrome.
+```
+2.5.1 :003 > s = s.split(" ").join
+ => "AmanaplanacanalPanama" 
+2.5.1 :004 > def palindrome_tester(s)
+2.5.1 :005?>   puts "It's a palindrome!" if s == s.reverse
+2.5.1 :006?>   puts "It's not a palindrome." if s != s.reverse
+2.5.1 :007?>   end
+ => :palindrome_tester 
+2.5.1 :008 > palindrome_tester s
+It's not a palindrome.
+ => nil 
+2.5.1 :009 > palindrome_tester s.downcase
+It's a palindrome!
+ => nil
+```
+##### 4) What is the result of selecting element 7 from the range of letters a through z? What about the same range reversed? Hint: In both cases you will have to convert the range to an array.
+```
+2.5.1 :001 > ("a".."z").to_a[7]
+ => "h" 
+2.5.1 :002 > ("a".."z").to_a.reverse[7]
+ => "s" 
+```
 
