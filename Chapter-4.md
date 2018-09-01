@@ -35,6 +35,33 @@ The interpolation doesn't work, and the 'backslashe t' is considered as literal.
  => nil
 ```
 
-### Section 4.2.1
+### Section 4.2.3
 
-##### 1)
+##### 1) What is the length of the string “racecar”?
+```
+2.5.1 :001 > "racecar".length
+ => 7 
+```
+##### 2) Confirm using the reverse method that the string in the previous exercise is the same when its letters are reversed.
+```
+2.5.1 :002 > "racecar".reverse
+ => "racecar"
+```
+##### 3) Assign the string “racecar” to the variable s. Confirm using the comparison operator == that s and s.reverse are equal.
+```
+2.5.1 :003 > s = "racecar"
+ => "racecar"
+2.5.1 :004 > s == s.reverse
+ => true
+```
+##### 4) What is the result of running the code shown in Listing 4.9? How does it change if you reassign the variable s to the string “onomatopoeia”? Hint: Use up-arrow to retrieve and edit previous commands
+
+```
+2.5.1 :005 > puts "It's a palindrome!" if s == s.reverse
+It's a palindrome!
+ => nil
+2.5.1 :006 > s = "onomatopoeia"
+ => "onomatopoeia" 
+2.5.1 :007 > puts "It's a palindrome!" if s == s.reverse
+ => nil
+```
