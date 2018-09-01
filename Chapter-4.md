@@ -131,3 +131,42 @@ It's a palindrome!
  => "s" 
 ```
 
+### Section 4.3.2
+
+##### 1) Using the range 0..16, print out the first 17 powers of 2.
+```
+2.5.1 :001 > (0..16).map { |i| i**2 }
+ => [0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256] 
+```
+##### 2) Define a method called yeller that takes in an array of characters and returns a string with an ALLCAPS version of the input. Verify that yeller(['o', 'l', 'd']) returns "OLD". Hint: Combine map, upcase, and join.
+```
+2.5.1 :002 > def yeller(items)
+2.5.1 :003?>   itemsUp = items.map { |item| item.upcase }
+2.5.1 :004?>   itemsUp.join
+2.5.1 :005?>   end
+ => :yeller 
+2.5.1 :006 > yeller ['o', 'l', 'd']
+ => "OLD"
+```
+##### 3) Define a method called random_subdomain that returns a randomly generated string of eight letters.
+```
+2.5.1 :001 > def random_subdomain
+2.5.1 :002?>   ('a'..'z').to_a.shuffle[0..7].join
+2.5.1 :003?>   end
+ => :random_subdomain 
+2.5.1 :004 > random_subdomain
+ => "muiqoate" 
+2.5.1 :005 > random_subdomain
+ => "agvsryho"
+```
+##### 4) By replacing the question marks in Listing 4.12 with the appropriate methods, combine split, shuffle, and join to write a function that shuffles the letters in a given string.
+```
+2.5.1 :001 > def string_shuffle(s)
+2.5.1 :002?>   s.split('').shuffle.join
+2.5.1 :003?>   end
+ => :string_shuffle 
+2.5.1 :004 > string_shuffle("foobar")
+ => "boofar" 
+2.5.1 :005 > string_shuffle("foobar")
+ => "orabof"
+```
