@@ -104,5 +104,98 @@ Running via Spring preloader in process 19008
       remove      app/assets/stylesheets/foo.scss
 ```
 
+### Section 3.4.2
 
+##### 1) You may have noticed some repetition in the Static Pages controller test (Listing 3.24). In particular, the base title, “Ruby on Rails Tutorial Sample App”, is the same for every title test. Using the special function setup, which is automatically run before every test, verify that the tests in Listing 3.30 are still green. (Listing 3.30 uses an instance variable, seen briefly in Section 2.2.2 and covered further in Section 4.4.5, combined with string interpolation, which is covered further in Section 4.2.2.)
+
+`test/controllers/static_pages_controller_test.rb`
+```
+require 'test_helper'
+
+class StaticPagesControllerTest < ActionDispatch::IntegrationTest
+  def setup
+    @base_title = "Ruby on Rails Tutorial Sample App"
+  end
+
+  test "should get home" do
+    get static_pages_home_url
+    assert_response :success
+    assert_select "title", "Home | #{@base_title}"
+  end
+
+  test "should get help" do
+    get static_pages_help_url
+    assert_response :success
+    assert_select "title", "Help | #{@base_title}"
+  end
+
+  test "should get about" do
+    get static_pages_about_url
+    assert_response :success
+    assert_select "title", "About | #{@base_title}"
+  end
+end
+```
+
+`rails test`
+
+```
+Running via Spring preloader in process 28219
+Run options: --seed 22479
+
+# Running:
+
+...
+
+Finished in 0.111859s, 26.8196 runs/s, 53.6391 assertions/s.
+
+3 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+```
+
+### Section 3.4.3
+
+##### 1) Make a Contact page for the sample app.16 Following the model in Listing 3.15, first write a test for the existence of a page at the URL /static_pages/contact by testing for the title “Contact | Ruby on Rails Tutorial Sample App”. Get your test to pass by following the same steps as when making the About page in Section 3.3.3, including filling the Contact page with the content from Listing 3.40.
+
+`test/controllers/static_pages_controller_test.rb`
+
+```
+...
+  test "should get contact" do
+    get static_pages_contact_url
+    assert_response :success
+    assert_select "title", "Contact | #{@base_title}"
+  end
+...
+```
+`rails test`
+```
+4 runs, 6 assertions, 0 failures, 1 errors, 0 skips
+```
+`app/views/static_pages/contact.html.erb`
+
+```
+<% provide(:title, "Contact") %>
+<h1>Contact</h1>
+<p>
+  Contact the Ruby on Rails Tutorial about the sample app at the
+  <a href="http://www.railstutorial.org/contact">contact page</a>.
+</p>
+```
+`app/controllers/static_pages_controller.rb`
+```
+...
+  def contact
+  end
+...
+```
+`config/routes.rb`
+```
+...
+  get 'static_pages/contact'
+...
+```
+`rails test`
+```
+4 runs, 8 assertions, 0 failures, 0 errors, 0 skips
+```
 
