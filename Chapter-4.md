@@ -170,3 +170,68 @@ It's a palindrome!
 2.5.1 :005 > string_shuffle("foobar")
  => "orabof"
 ```
+
+### Section 4.3.3
+
+##### 1) Define a hash with the keys 'one', 'two', and 'three', and the values 'uno', 'dos', and 'tres'. Iterate over the hash, and for each key/value pair print out "'#{key}' in Spanish is '#{value}'".
+```
+2.5.1 :001 > numbers = { :one => 'uno', :two => 'dos', :three => 'tres' }
+ => {:one=>"uno", :two=>"dos", :three=>"tres"} 
+2.5.1 :002 > numbers.each do |key, value|
+2.5.1 :003 >     puts "'#{key}' in Spanish is '#{value}'"
+2.5.1 :004?>   end
+'one' in Spanish is 'uno'
+'two' in Spanish is 'dos'
+'three' in Spanish is 'tres'
+ => {:one=>"uno", :two=>"dos", :three=>"tres"} 
+```
+##### 2) Create three hashes called person1, person2, and person3, with first and last names under the keys :first and :last. Then create a params hash so that params[:father] is person1, params[:mother] is person2, and params[:child] is person3. Verify that, for example, params[:father][:first] has the right value.
+```
+2.5.1 :001 > person1 = { :first => 'José', :last => 'Silva' }
+ => {:first=>"José", :last=>"Silva"} 
+2.5.1 :002 > person2 = { :first => 'Maria', :last => 'Silva' }
+ => {:first=>"Maria", :last=>"Silva"} 
+2.5.1 :003 > person3 = { :first => 'João', :last => 'Silva' }
+ => {:first=>"João", :last=>"Silva"} 
+2.5.1 :004 > params = { :father => person1, :mother => person2, :child => person3 }
+ => {:father=>{:first=>"José", :last=>"Silva"}, :mother=>{:first=>"Maria", :last=>"Silva"}, :child=>{:first=>"João", :last=>"Silva"}} 
+2.5.1 :005 > params[:father][:first]
+ => "José"
+```
+##### 3) Define a hash with symbol keys corresponding to name, email, and a “password digest”, and values equal to your name, your email address, and a random string of 16 lower-case letters.
+```
+2.5.1 :001 > def random_password
+2.5.1 :002?>   ('a'..'z').to_a.shuffle[0..15].join
+2.5.1 :003?>   end
+ => :random_password 
+2.5.1 :004 > user = { :name => "Jonadabe", :email => "jhonndabi.s.n@gmail.com", :password => random_password }
+ => {:name=>"Jonadabe", :email=>"jhonndabi.s.n@gmail.com", :password=>"mgijhxqksyuncorl"}
+```
+##### 4) Find an online version of the Ruby API and read about the Hash method merge. What is the value of the following expression?
+```
+2.5.1 :001 > { "a" => 100, "b" => 200 }.merge({ "b" => 300 })
+ => {"a"=>100, "b"=>300}
+```
+### Section 4.4.1
+
+##### 1) What is the literal constructor for the range of integers from 1 to 10?
+```
+2.5.1 :001 > 1..10
+ => 1..10
+```
+##### 2) What is the constructor using the Range class and the new method? Hint: new takes two arguments in this context.
+```
+2.5.1 :001 > Range.new(1, 10)
+ => 1..10
+```
+##### 3) Confirm using the == operator that the literal and named constructors from the previous two exercises are identical.
+```
+2.5.1 :001 > literal = 1..10
+ => 1..10 
+2.5.1 :002 > constructor = Range.new(1, 10)
+ => 1..10 
+2.5.1 :003 > literal == constructor
+ => true 
+```
+
+
