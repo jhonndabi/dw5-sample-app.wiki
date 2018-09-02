@@ -336,4 +336,75 @@ It's a palindrome!
  => BasicObject 
 ```
 
+### Section 4.4.5
+
+##### 1) In the example User class, change from name to separate first and last name attributes, and then add a method called full_name that returns the first and last names separated by a space. Use it to replace the use of name in the formatted email method.
+
+```
+class User
+  attr_accessor :first_name, :last_name, :email
+
+  def initialize(attributes = {})
+    @first_name = attributes[:first_name]
+    @last_name = attributes[:last_name]
+    @email = attributes[:email]
+  end
+
+  def full_name
+    "#{@first_name} #{@last_name}"
+  end
+
+  def formatted_email
+    "#{full_name} <#{@email}>"
+  end
+end
+```
+```
+2.5.1 :001 > require './example_user'
+2.5.1 :002 > user = User.new(first_name: "João", last_name: "Silva", email: "joao_silva@example.com")
+ => #<User:0x000055a0db8734b8 @first_name="João", @last_name="Silva", @email="joao_silva@example.com"> 
+2.5.1 :003 > user.full_name
+ => "João Silva" 
+2.5.1 :004 > user.formatted_email
+ => "João Silva <joao_silva@example.com>"
+```
+
+##### 2) Add a method called alphabetical_name that returns the last name and first name separated by comma-space.
+```
+class User
+  attr_accessor :first_name, :last_name, :email
+
+  def initialize(attributes = {})
+    @first_name = attributes[:first_name]
+    @last_name = attributes[:last_name]
+    @email = attributes[:email]
+  end
+
+  def full_name
+    "#{@first_name} #{@last_name}"
+  end
+
+  def alphabetical_name
+    "#{@last_name}, #{@first_name}"
+  end
+
+  def formatted_email
+    "#{full_name} <#{@email}>"
+  end
+end
+```
+```
+2.5.1 :001 > require './example_user'
+ => true 
+2.5.1 :002 > user = User.new(first_name: "João", last_name: "Silva", email: "joao_silva@example.com")
+ => #<User:0x000055a0db746928 @first_name="João", @last_name="Silva", @email="joao_silva@example.com"> 
+2.5.1 :003 > user.alphabetical_name
+ => "Silva, João"
+```
+
+##### 3) Verify that full_name.split is the same as alphabetical_name.split(', ').reverse.
+```
+2.5.1 :004 > user.full_name.split == user.alphabetical_name.split(', ').reverse
+ => true
+```
 
