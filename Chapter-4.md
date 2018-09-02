@@ -231,7 +231,42 @@ It's a palindrome!
 2.5.1 :002 > constructor = Range.new(1, 10)
  => 1..10 
 2.5.1 :003 > literal == constructor
- => true 
+ => true
 ```
 
+### Section 4.4.2
+
+##### 1) What is the class hierarchy for a range? For a hash? For a symbol?
+```
+2.5.1 :001 > Range.superclass
+ => Object 
+2.5.1 :002 > Range.superclass.superclass
+ => BasicObject 
+```
+```
+2.5.1 :001 > Hash.superclass
+ => Object 
+2.5.1 :002 > Hash.superclass.superclass
+ => BasicObject
+```
+```
+2.5.1 :001 > Symbol.superclass
+ => Object 
+2.5.1 :002 > Symbol.superclass.superclass
+ => BasicObject 
+```
+
+##### 2) Confirm that the method shown in Listing 4.15 works even if we replace self.reverse with just reverse.
+```
+2.5.1 :001 > class Word < String
+2.5.1 :002?>   def palindrome?
+2.5.1 :003?>     self == reverse
+2.5.1 :004?>     end
+2.5.1 :005?>   end
+ => :palindrome? 
+2.5.1 :006 > s = Word.new("level")
+ => "level" 
+2.5.1 :007 > s.palindrome?
+ => true 
+```
 
