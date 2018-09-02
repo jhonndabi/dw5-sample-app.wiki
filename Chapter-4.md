@@ -270,3 +270,55 @@ It's a palindrome!
  => true 
 ```
 
+### Section 4.4.3
+
+##### 1) Verify that “racecar” is a palindrome and “onomatopoeia” is not. What about the name of the South Indian language “Malayalam”? Hint: Downcase it first.
+```
+2.5.1 :001 > class String
+2.5.1 :002?>   def palindrome?
+2.5.1 :003?>     self.downcase == reverse.downcase
+2.5.1 :004?>     end
+2.5.1 :005?>   end
+ => :palindrome? 
+2.5.1 :006 > "racecar".palindrome?
+ => true 
+2.5.1 :007 > "onomatopoeia".palindrome?
+ => false 
+2.5.1 :008 > "Malayalam".palindrome?
+ => true 
+```
+##### 2) Using Listing 4.16 as a guide, add a shuffle method to the String class. Hint: Refer to Listing 4.12.
+```
+2.5.1 :001 > class String
+2.5.1 :002?>   def shuffle
+2.5.1 :003?>     self.split('').shuffle.join
+2.5.1 :004?>     end
+2.5.1 :005?>   end
+ => :shuffle 
+2.5.1 :006 > "foobar".shuffle
+ => "raoofb" 
+2.5.1 :007 > "foobar".shuffle
+ => "bfroao" 
+```
+##### 3) Verify that Listing 4.16 works even if you remove self..
+
+```
+2.5.1 :001 > class String
+2.5.1 :002?>   def shuffle
+2.5.1 :003?>     split('').shuffle.join
+2.5.1 :004?>     end
+2.5.1 :005?>   end
+ => :shuffle 
+2.5.1 :006 > "foobar".shuffle
+ => "oroafb" 
+2.5.1 :007 > "foobar".shuffle
+ => "oabofr"
+```
+
+### Section 4.4.4
+
+##### 1) 
+
+
+
+
