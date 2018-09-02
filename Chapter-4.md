@@ -317,8 +317,23 @@ It's a palindrome!
 
 ### Section 4.4.4
 
-##### 1) 
-
-
+##### 1) By running the Rails console in the toy app’s directory from Chapter 2, confirm that you can create a user object using User.new.
+```
+2.5.1 :001 > user = User.new
+ => #<User id: nil, name: nil, email: nil, created_at: nil, updated_at: nil> 
+```
+##### 2) Determine the class hierarchy of the user object.
+```
+2.5.1 :002 > user.class
+ => User(id: integer, name: string, email: string, created_at: datetime, updated_at: datetime) 
+2.5.1 :003 > user.class.superclass
+ => ApplicationRecord(abstract) 
+2.5.1 :004 > user.class.superclass.superclass
+ => ActiveRecord::Base 
+2.5.1 :005 > user.class.superclass.superclass.superclass
+ => Object 
+2.5.1 :006 > user.class.superclass.superclass.superclass.superclass
+ => BasicObject 
+```
 
 
