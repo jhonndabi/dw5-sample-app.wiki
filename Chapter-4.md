@@ -135,8 +135,8 @@ It's a palindrome!
 
 ##### 1) Using the range 0..16, print out the first 17 powers of 2.
 ```
-2.5.1 :001 > (0..16).map { |i| i**2 }
- => [0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256] 
+2.5.1 :001 > (0..16).map { |i| 2**i }
+ => [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536
 ```
 ##### 2) Define a method called yeller that takes in an array of characters and returns a string with an ALLCAPS version of the input. Verify that yeller(['o', 'l', 'd']) returns "OLD". Hint: Combine map, upcase, and join.
 ```
