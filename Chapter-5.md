@@ -96,7 +96,7 @@ img {
 
 ```
 Finished in 3.05572s
-                                                                                                                                         │5 tests, 0 assertions, 0 failures, 5 errors, 0 skips
+│5 tests, 0 assertions, 0 failures, 5 errors, 0 skips
 
 ```
 
@@ -115,7 +115,7 @@ Finished in 3.05572s
 
 ```
 Finished in 0.23913s
-                                                                                                                                         │5 tests, 9 assertions, 0 failures, 0 errors, 0 skips
+│5 tests, 9 assertions, 0 failures, 0 errors, 0 skips
 ```
 
 ### Section 5.2.1
