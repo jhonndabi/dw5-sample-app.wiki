@@ -93,28 +93,127 @@ It's empty, there is no more command to create the users table.
 
 ### Section 6.1.4
 
+##### 1) Find the user by name. Confirm that find_by_name works as well. (You will often encounter this older style of find_by in legacy Rails applications.)
+
+```
+2.5.1 :001 > user = User.find_by(name: 'Bar')                                                            │ jhonndabi@dell  ~/Code/ruby/railstutorial-book/dw5-sample-app.wiki   master  
+  User Load (0.2ms)  SELECT  "users".* FROM "users" WHERE "users"."name" = ? LIMIT ?  [["name", "Bar"], [│
+"LIMIT", 1]]                                                                                             │
+ => #<User id: 2, name: "Bar", email: "bar@foo.com", created_at: "2018-10-09 23:09:15", updated_at: "2018│
+-10-09 23:09:15">                                                                                        │
+2.5.1 :002 > user = User.find_by_name 'Bar'                                                              │
+  User Load (0.5ms)  SELECT  "users".* FROM "users" WHERE "users"."name" = ? LIMIT ?  [["name", "Bar"], [│
+"LIMIT", 1]]                                                                                             │
+ => #<User id: 2, name: "Bar", email: "bar@foo.com", created_at: "2018-10-09 23:09:15", updated_at: "2018│
+-10-09 23:09:15"> 
+```
+
+##### 2) For most practical purposes, User.all acts like an array, but confirm that in fact it’s of class User::ActiveRecord_Relation.
+
+```
+2.5.1 :003 > users = User.all                                                                            │
+  User Load (0.7ms)  SELECT  "users".* FROM "users" LIMIT ?  [["LIMIT", 11]]                             │
+ => #<ActiveRecord::Relation [#<User id: 1, name: "Foo", email: "foo@bar.com", created_at: "2018-10-09 23│
+:08:53", updated_at: "2018-10-09 23:08:53">, #<User id: 2, name: "Bar", email: "bar@foo.com", created_at:│
+ "2018-10-09 23:09:15", updated_at: "2018-10-09 23:09:15">]>                                             │
+2.5.1 :004 > users.class                                                                                 │
+ => User::ActiveRecord_Relation
+```
+
+##### 3) Confirm that you can find the length of User.all by passing it the length method (Section 4.2.3). Ruby’s ability to manipulate objects based on how they act rather than on their formal class type is called duck typing, based on the aphorism that “If it looks like a duck, and it quacks like a duck, it’s probably a duck.”
+
+```
+2.5.1 :005 > users.length                                                                                │
+  User Load (0.6ms)  SELECT "users".* FROM "users"                                                       │
+ => 2 
+```
+
+### Section 6.1.5
+
+##### 1) Update the user’s name using assignment and a call to save.
+
+```
+2.5.1 :001 > user = User.find(1)
+  User Load (0.1ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]
+ => #<User id: 1, name: "El Duderino", email: "dude@abides.org", created_at: "2018-10-09 23:08:53", updated_at: "2018-10-10 23:28:47">
+2.5.1 :002 > user.name = "New Name"
+ => "New Name"
+2.5.1 :003 > user.save
+   (0.3ms)  begin transaction
+  SQL (1.1ms)  UPDATE "users" SET "name" = ?, "updated_at" = ? WHERE "users"."id" = ?  [["name", "New Name"], ["updated_at", "2018-10-10 23:30:37.359449"], ["id", 1]]
+   (13.0ms)  commit transaction
+ => true
+```
+
+##### 2) Update the user’s email address using a call to update_attributes.
+
+```
+2.5.1 :004 > user.update_attributes(name: "The Dude", email: "dude@abides.org")
+   (0.3ms)  begin transaction
+  SQL (0.9ms)  UPDATE "users" SET "name" = ?, "updated_at" = ? WHERE "users"."id" = ?  [["name", "The Dude"], ["updated_at", "2018-10-10 23:31:39.465053"], ["id", 1]]
+   (12.8ms)  commit transaction
+ => true 
+```
+
+##### 3) Confirm that you can change the magic columns directly by updating the created_at column using assignment and a save. Use the value 1.year.ago, which is a Rails way to create a timestamp one year before the present time.
+
+
+```
+2.5.1 :005 > user.created_at = 1.year.ago
+ => Tue, 10 Oct 2017 23:32:47 UTC +00:00 
+2.5.1 :006 > user.save
+   (0.2ms)  begin transaction
+  SQL (0.9ms)  UPDATE "users" SET "created_at" = ?, "updated_at" = ? WHERE "users"."id" = ?  [["created_at", "2017-10-10 23:32:47.262960"], ["updated_at", "2018-10-10 23:32:52.117031"], ["id", 1]]
+   (12.8ms)  commit transaction
+ => true 
+```
+
+### Section 6.2.1
+
+##### 1) In the console, confirm that a new user is currently valid.
+
+```
+2.5.1 :001 > user = User.new
+ => #<User id: nil, name: nil, email: nil, created_at: nil, updated_at: nil> 
+2.5.1 :002 > user.valid?
+ => true 
+```
+
+##### 2) Confirm that the user created in Section 6.1.3 is also valid.
+
+```
+2.5.1 :003 > user = User.new(name: "Michael Hartl", email: "mhartl@example.com")
+ => #<User id: nil, name: "Michael Hartl", email: "mhartl@example.com", created_at: nil, updated_at: nil> 
+2.5.1 :004 > user.valid?
+ => true
+```
+
+### Section 6.2.2
+
+##### 1) Make a new user called u and confirm that it’s initially invalid. What are the full error messages?
+
+```
+2.5.1 :001 > u = User.new
+ => #<User id: nil, name: nil, email: nil, created_at: nil, updated_at: nil> 
+2.5.1 :002 > u.valid?
+ => false 
+2.5.1 :003 > u.errors.messages
+ => {:name=>["can't be blank"], :email=>["can't be blank"]} 
+
+```
+
+##### 2) Confirm that u.errors.messages is a hash of errors. How would you access just the email errors?
+
+```
+2.5.1 :004 > u.errors.messages.class
+ => Hash 
+2.5.1 :005 > u.errors.messages[:email]
+ => ["can't be blank"]
+```
+
+### Section 6.2.3
+
 ##### 1)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
