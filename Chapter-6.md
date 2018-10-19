@@ -283,16 +283,66 @@ Finished in 0.28683s
 
 ![Rubular Email Validation](https://github.com/jhonndabi/dw5-sample-app/raw/master/app/assets/images/rubular-email-validation2.png)
 
+### Section 6.2.5
 
+##### 1) Add a test for the email downcasing from Listing 6.32, as shown in Listing 6.33. This test uses the reload method for reloading a value from the database and the assert_equal method for testing equality. To verify that Listing 6.33 tests the right thing, comment out the before_save line to get to red, then uncomment it to get to green.
 
+`app/models/user.rb`
+```
+  ...
+  # before_save { self.email = email.downcase }
+  ...
+```
 
+`rails tests`
+```
+ FAIL["test_email_addresses_should_be_saved_as_lower-case", UserTest, 0.30243509099818766]
+ test_email_addresses_should_be_saved_as_lower-case#UserTest (0.30s)
+        Expected: "foo@example.com"
+          Actual: "Foo@ExAMPle.CoM"
+        test/models/user_test.rb:61:in `block in <class:UserTest>'
 
+  19/19: [====================================================================================================================================================================] 100% Time: 00:00:00, Time: 00:00:00
 
+Finished in 0.30419s
+19 tests, 37 assertions, 1 failures, 0 errors, 0 skips
+```
 
+`app/models/user.rb`
+```
+  ...
+  before_save { self.email = email.downcase }
+  ...
+```
 
+`rails tests`
+```
+  19/19: [====================================================================================================================================================================] 100% Time: 00:00:00, Time: 00:00:00
 
+Finished in 0.31910s
+19 tests, 37 assertions, 0 failures, 0 errors, 0 skips
+```
 
+##### 2) By running the test suite, verify that the before_save callback can be written using the “bang” method email.downcase! to modify the email attribute directly, as shown in Listing 6.34.
 
+`app/models/user.rb`
+```
+  ...
+  before_save { email.downcase! }
+  ...
+```
+
+`rails tests`
+```
+  19/19: [====================================================================================================================================================================] 100% Time: 00:00:00, Time: 00:00:00
+
+Finished in 0.30759s
+19 tests, 37 assertions, 0 failures, 0 errors, 0 skips
+```
+
+### Section 6.2.6
+
+##### 1) 
 
 
 
