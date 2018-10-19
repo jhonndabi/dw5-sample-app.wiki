@@ -236,11 +236,53 @@ It's empty, there is no more command to create the users table.
 
 ##### 1) By pasting in the valid addresses from Listing 6.18 and invalid addresses from Listing 6.19 into the test string area at Rubular, confirm that the regex from Listing 6.21 matches all of the valid addresses and none of the invalid ones.
 
-[Rubular Email Validation]: https://github.com/jhonndabi/dw5-sample-app/raw/master/app/assets/images/rubular-email-validation.png "Rubular Email Validation"
+![Rubular Email Validation](https://github.com/jhonndabi/dw5-sample-app/raw/master/app/assets/images/rubular-email-validation.png)
 
 ##### 2) As noted above, the email regex in Listing 6.21 allows invalid email addresses with consecutive dots in the domain name, i.e., addresses of the form foo@bar..com. Add this address to the list of invalid addresses in Listing 6.19 to get a failing test, and then use the more complicated regex shown in Listing 6.23 to get the test to pass.
 
+`test/models/user_test.rb`
+```
+    ...
+    invalid_addresses = %w[user@example,com user_at_foo.org user.name@example.
+                           foo@bar_baz.com foo@bar+baz.com foo@bar..com]
+    ...
+```
+
+`rails test`
+```
+ FAIL["test_email_validation_should_reject_invalid_addresses", UserTest, 0.2902890870027477]
+ test_email_validation_should_reject_invalid_addresses#UserTest (0.29s)
+        "foo@bar..com" should be invalid
+        test/models/user_test.rb:46:in `block (2 levels) in <class:UserTest>'
+        test/models/user_test.rb:44:in `each'
+        test/models/user_test.rb:44:in `block in <class:UserTest>'
+
+  17/17: [====================================================================================================================================================================] 100% Time: 00:00:00, Time: 00:00:00
+
+Finished in 0.29819s
+17 tests, 35 assertions, 1 failures, 0 errors, 0 skips
+```
+
+`app/models/user.rb`
+```
+  ...
+  VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-]+(\.[a-z\d\-]+)*\.[a-z]+\z/i
+  ...
+```
+
+`rails test`
+```
+  17/17: [====================================================================================================================================================================] 100% Time: 00:00:00, Time: 00:00:00
+
+Finished in 0.28683s
+17 tests, 35 assertions, 0 failures, 0 errors, 0 skips
+```
+
 ##### 3) Add foo@bar..com to the list of addresses at Rubular, and confirm that the regex shown in Listing 6.23 matches all the valid addresses and none of the invalid ones.
+
+
+![Rubular Email Validation](https://github.com/jhonndabi/dw5-sample-app/raw/master/app/assets/images/rubular-email-validation2.png)
+
 
 
 
