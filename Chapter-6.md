@@ -401,6 +401,8 @@ Finished in 0.30759s
  => false 
 ```
 
+Because the attribute `password` is required and we didn't provide it.
+
 ##### 3) Update user’s name to use your name. Hint: The necessary technique is covered in Section 6.1.5.
 
 ```
