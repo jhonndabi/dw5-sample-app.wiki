@@ -340,21 +340,48 @@ Finished in 0.30759s
 19 tests, 37 assertions, 0 failures, 0 errors, 0 skips
 ```
 
-### Section 6.2.6
+### Section 6.3.2
 
-##### 1) 
+##### 1) Confirm that a user with valid name and email still isn’t valid overall.
+
+```
+2.5.1 :001 > user = User.new(name: "Example User", email: "user@example.com")
+ => #<User id: nil, name: "Example User", email: "user@example.com", created_at: nil, updated_at: nil, password_digest: nil> 
+2.5.1 :002 > user.valid?
+  User Exists (0.3ms)  SELECT  1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER(?) LIMIT ?  [["email", "user@example.com"], ["LIMIT", 1]]
+ => false 
+```
+
+##### 2) What are the error messages for a user with no password?
+
+```
+2.5.1 :003 > user.errors.messages
+ => {:password=>["can't be blank"]} 
+```
 
 
+### Section 6.3.3
 
+##### 1) Confirm that a user with valid name and email but a too-short password isn’t valid.
 
+```
+2.5.1 :001 > user = User.new(name: "Example User", email: "user2@example.com", password: "cinco")
+ => #<User id: nil, name: "Example User", email: "user2@example.com", created_at: nil, updated_at: nil, password_digest: "$2a$10$4fjppYIhlRqhiTxjRE80V.t7K/AYmoWhNOKtQcIyqOP..."> 
+2.5.1 :002 > user.valid?
+  User Exists (0.3ms)  SELECT  1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER(?) LIMIT ?  [["email", "user2@example.com"], ["LIMIT", 1]]
+ => false 
+```
 
+##### 2) What are the associated error messages?
 
+```
+2.5.1 :003 > user.errors.messages
+ => {:password=>["is too short (minimum is 6 characters)"]}
+```
 
+### Section 6.3.4
 
-
-
-
-
+##### 1)
 
 
 
