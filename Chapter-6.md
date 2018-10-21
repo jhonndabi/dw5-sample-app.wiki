@@ -381,18 +381,34 @@ Finished in 0.30759s
 
 ### Section 6.3.4
 
-##### 1)
+##### 1) Quit and restart the console, and then find the user created in this section.
 
+```
+2.5.1 :001 > user = User.find_by(email: "mhartl@example.com")
+  User Load (0.2ms)  SELECT  "users".* FROM "users" WHERE "users"."email" = ? LIMIT ?  [["email", "mhartl@example.com"], ["LIMIT", 1]]
+ => #<User id: 4, name: "Michael Hartl", email: "mhartl@example.com", created_at: "2018-10-21 10:43:56", updated_at: "2018-10-21 10:43:56", password_digest: "$2a$10$V0aZ.nHOZQdJdyBXhggUsOZkAbGQnBfeqCFH.E5w6vr..."> 
+```
 
+##### 2) Try changing the name by assigning a new name and calling save. Why didn’t it work?
 
+```
+2.5.1 :002 > user.name = "new name"
+ => "new name" 
+2.5.1 :003 > user.save
+   (0.3ms)  begin transaction
+  User Exists (0.7ms)  SELECT  1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER(?) AND ("users"."id" != ?) LIMIT ?  [["email", "mhartl@example.com"], ["id", 4], ["LIMIT", 1]]
+   (0.1ms)  rollback transaction
+ => false 
+```
 
+##### 3) Update user’s name to use your name. Hint: The necessary technique is covered in Section 6.1.5.
 
-
-
-
-
-
-
-
-
-
+```
+2.5.1 :004 > user.update_attribute(:name, "New Name")
+   (0.2ms)  begin transaction
+  SQL (0.3ms)  UPDATE "users" SET "name" = ?, "updated_at" = ? WHERE "users"."id" = ?  [["name", "New Name"], ["updated_at", "2018-10-21 10:54:20.723899"], ["id", 4]]
+   (11.8ms)  commit transaction
+ => true 
+2.5.1 :005 > user.name
+ => "New Name"
+```
